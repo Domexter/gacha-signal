@@ -42,11 +42,13 @@ export const DEFAULT_RULES: [VideoType, RegExp[]][] = [
     "trailer",
     [
       /trailer/i,
+      /promotion(al)? video/i,
       PV,
       /teaser/i,
       /animated short/i,
       /cinematic/i,
       /トレーラー/,
+      /宣伝映像/,
       /ティザー/,
       /ショートアニメ/,
       /アニメーション/,

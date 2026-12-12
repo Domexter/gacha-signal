@@ -34,6 +34,8 @@ const cases: [string, string, VideoType][] = [
   ["WW", "Wuthering Waves: Embers of the Everbright Trailer | Time to Dream", "trailer"],
   ["WW", "『鳴潮：永遠に灯る残り火』PV｜Time to Dream", "trailer"],
   ["WW", "Wuthering Waves Version 4.0 Update Preview", "other"],
+  ["WW", "Wuthering Waves TGA 2026 Promotion Video | Strider Mechsuit, Fully Charged", "trailer"],
+  ["WW", "『鳴潮』TGA2026宣伝映像 | ストライダーメカスーツ、チャージ完了", "trailer"],
   ["WW", "Wuthering Waves Version 4.0 Geographic Preview", "other"],
   // Neverness to Everness
   ["NTE", "NTE Version 1.6 Preview Special Program", "special_program"],
