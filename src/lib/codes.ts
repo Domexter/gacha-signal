@@ -1,6 +1,6 @@
 // Redeem codes in the app: which are active, which you've used (this device), copy + redeem helpers.
 import { useMemo } from "react";
-import type { Game, RedeemCode } from "../../shared/schema.ts";
+import type { CodeKind, Game, RedeemCode } from "../../shared/schema.ts";
 import { useFeed } from "./feed.tsx";
 import { useGameMap } from "./games.ts";
 import { createStore, seenStore } from "./store.ts";
@@ -44,6 +44,11 @@ export function useOpenCodeCount(game?: string): number {
 export function useIsNewCode(): (c: RedeemCode) => boolean {
   const { lastVisit } = seenStore.use();
   return (c) => !!c.added && c.added > lastVisit;
+}
+
+/** The special group a code belongs to (matched on its first letters), if any. */
+export function codeKind(game: Game | undefined, c: RedeemCode): CodeKind | undefined {
+  return game?.codes?.kinds?.find((k) => c.code.toUpperCase().startsWith(k.prefix.toUpperCase()));
 }
 
 export function redeemUrl(game: Game | undefined, c: RedeemCode): string | undefined {

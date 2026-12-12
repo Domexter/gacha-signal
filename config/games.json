@@ -72,7 +72,19 @@
         { "lang": "jp", "channelId": "UCf74_sWA1-lV9pZyQaMMxmw", "handle": "@EXILIUMJP" }
       ],
       "subreddits": [],
-      "codes": {"gachafeed": "gfl2", "steps": ["Settings (cog) → Redeem Code. Rewards arrive in the mailbox."]},
+      "codes": {
+        "gachafeed": "gfl2",
+        "steps": ["In the game: Profile (bottom left) → Personal Information → Redeem Code, paste the code, then Apply."],
+        "notes": ["There are two global servers, Darkwinter and Haoplay, and many normal codes work on only one of them. If a code says invalid, it is probably for the other server."],
+        "kinds": [{
+          "prefix": "VT", "label": "Birthday Gala",
+          "note": "Codes starting with VT are Birthday Gala codes: redeem them on the Gala website for your server, not in the game. Each one gives a Gala roll with a random reward.",
+          "links": [
+            {"label": "Darkwinter", "url": "https://gf2exilium.sunborngame.com/2ndAnniv_BirthdayGala/"},
+            {"label": "Haoplay", "url": "https://gf2-h5.haoplay.com/birthdaygala/"}
+          ]
+        }]
+      },
       "classify": { "character_demo": ["'s PV \\|", "【人形PV】"] }
     },
     {

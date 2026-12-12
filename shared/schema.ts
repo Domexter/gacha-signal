@@ -39,6 +39,16 @@ export type Subreddit = z.infer<typeof Subreddit>;
 
 /** Where a game's redeem codes come from and how to redeem them. */
 export const HOYO_CODE_GAMES = ["genshin", "hkrpg", "nap", "hyg"] as const;
+/** A group of codes redeemed somewhere else, told apart by their first letters (e.g. GFL2 "VT" Birthday Gala codes). */
+export const CodeKind = z.object({
+  prefix: z.string().min(1),
+  label: z.string().min(1),
+  /** Where to redeem, one link per server; {code} (optional) is replaced by the code. */
+  links: z.array(z.object({ label: z.string().min(1), url: z.string().url() })).min(1),
+  note: z.string().optional(),
+});
+export type CodeKind = z.infer<typeof CodeKind>;
+
 export const GameCodes = z.object({
   /** hoyo-codes.seria.moe game key: codes tested by redeeming them on an account. */
   hoyo: z.enum(HOYO_CODE_GAMES).optional(),
@@ -50,6 +60,7 @@ export const GameCodes = z.object({
   steps: z.array(z.string()).optional(),
   /** Notes such as "codes are case-sensitive". */
   notes: z.array(z.string()).optional(),
+  kinds: z.array(CodeKind).optional(),
 });
 export type GameCodes = z.infer<typeof GameCodes>;
 

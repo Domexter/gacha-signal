@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router";
 import type { Game, RedeemCode } from "../../shared/schema.ts";
 import { GameTag, SectionHead } from "../components/bits.tsx";
 import { IconCheck, IconCopy, IconExternal } from "../components/icons.tsx";
-import { codeKey, copyText, expiryTime, hideRedeemedStore, redeemUrl, setRedeemed, useCodes, useIsNewCode, useRedeemed } from "../lib/codes.ts";
+import { codeKey, codeKind, copyText, expiryTime, hideRedeemedStore, redeemUrl, setRedeemed, useCodes, useIsNewCode, useRedeemed } from "../lib/codes.ts";
 import { useFeed } from "../lib/feed.tsx";
 import { useConfig } from "../lib/games.ts";
 import { ago, useNow } from "../lib/time.ts";
@@ -176,6 +176,9 @@ function GameCodes({
             {(game.codes?.notes ?? []).map((x) => (
               <li key={x}>{x}</li>
             ))}
+            {(game.codes?.kinds ?? []).map((k) => (
+              <li key={k.prefix}>{k.note ?? `Codes starting with ${k.prefix} are redeemed on the ${k.label} page, not in the game.`}</li>
+            ))}
             <li>Each code works once per account. Copy rather than type: some codes are case-sensitive.</li>
           </ul>
         </details>
@@ -211,7 +214,14 @@ function GameCodes({
 function CodeCard({ c, game, done, isNew, now }: { c: RedeemCode; game: Game; done: boolean; isNew: boolean; now: number }) {
   const [copied, setCopied] = useState(false);
   const end = ending(c, now);
-  const url = redeemUrl(game, c);
+  const kind = codeKind(game, c);
+  // Special codes (e.g. a web event) go to that event's page, one link per server, instead of the normal redeem page.
+  const links = kind
+    ? kind.links.map((l) => ({ label: l.label, url: l.url.replace("{code}", encodeURIComponent(c.code)) }))
+    : (() => {
+        const u = redeemUrl(game, c);
+        return u ? [{ label: "Redeem", url: u }] : [];
+      })();
   // Copying a code means you're redeeming it: tick it off too (untick with Done if you didn't).
   const copy = async () => {
     if (await copyText(c.code)) {
@@ -225,6 +235,11 @@ function CodeCard({ c, game, done, isNew, now }: { c: RedeemCode; game: Game; do
       <div className={s.meta}>
         {isNew && !done ? <span className="badge-new">NEW</span> : null}
         <GameTag game={game} />
+        {kind ? (
+          <span className="tag-outline" title={kind.note}>
+            {kind.label} · web
+          </span>
+        ) : null}
         {c.tested ? (
           <span className="tag-outline" title="Redeemed successfully on a test account">
             Tested
@@ -241,11 +256,19 @@ function CodeCard({ c, game, done, isNew, now }: { c: RedeemCode; game: Game; do
           {copied ? <IconCheck /> : <IconCopy />}
           {copied ? "Copied" : "Copy"}
         </button>
-        {url ? (
-          <a className="btn-outline btn-sm" href={url} target="_blank" rel="noopener noreferrer" onClick={() => void copy()}>
-            Redeem <IconExternal size={12} />
+        {links.map((l) => (
+          <a
+            key={l.label}
+            className="btn-outline btn-sm"
+            href={l.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={kind ? `${kind.label} page for ${l.label} servers` : undefined}
+            onClick={() => void copy()}
+          >
+            {l.label} <IconExternal size={12} />
           </a>
-        ) : null}
+        ))}
         <button
           type="button"
           className={`btn-text ${s.done}`}
