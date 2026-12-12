@@ -10,7 +10,8 @@
     "fetch": "tsx scripts/fetch-feed.ts",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "dev:sample": "vite --mode sample"
+    "dev:sample": "vite --mode sample",
+    "icons": "pwa-assets-generator"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "^5.3.1",
@@ -24,6 +25,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-react": "^6.3.1",
     "fast-xml-parser": "^5.12.1",
     "tsx": "^4.23.15",
