@@ -1,0 +1,37 @@
+# Gacha Signal
+
+Official videos (special programs, trailers, character demos) and official Reddit posts from the gacha games I play, in one feed. EN and JP uploads of the same video become one card with an EN | JP switch.
+
+Plan: [docs/tech-plan.md](docs/tech-plan.md). Design: the Claude Design canvas linked there.
+
+## How it works
+
+A GitHub Actions job (every ~30 min) reads each channel's YouTube RSS feed, enriches new videos through the YouTube Data API, reads Reddit, classifies and pairs the videos, merges them into the live `feed.json`, and deploys the site plus `data/feed.json` to GitHub Pages. The app is a static React PWA that reads that file. There is no database: the live `feed.json` is the job's memory.
+
+## Commands
+
+| | |
+|---|---|
+| `npm run dev` | App on localhost. Uses `public/data/feed.json` if present, else sample data |
+| `npm run dev:sample` | App with the hand-made sample feed (countdowns, pairs, posts) |
+| `npm run fetch` | Run the data job locally → `public/data/feed.json` |
+| `npm test` | Classifier, pairing, merge and parser tests |
+| `npm run build` | Typecheck + production build into `dist/` |
+
+`npm run fetch` works without any keys (RSS + Shorts detection only). Add keys as environment variables for the full feed: `YOUTUBE_API_KEY`, `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET`.
+
+## Setup (only I can do these)
+
+1. Push this folder to a **public** GitHub repo (unlimited Actions minutes) and set Settings → Pages → Source to **GitHub Actions**.
+2. Google Cloud: enable **YouTube Data API v3**, create an API key, and add it as the repo secret `YOUTUBE_API_KEY`. Without it there are no durations, no live/upcoming status and no EN/JP pairing.
+3. Reddit: create a "script" app and add `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. New apps may need approval from Reddit. Until then the job skips Reddit and the posts column stays hidden.
+4. Create a fine-grained token (this repo only; Contents and Actions: read and write) and paste it into Settings → Sync and connection on each device that should edit games and links.
+5. Run the workflow once by hand (Actions → Update feed and deploy → Run workflow).
+
+## Config
+
+- `config/games.json`: games, channels (UC id and/or @handle), subreddits with flair allowlists, per-game title rules, and links (`game` absent = all games). Settings edits this file by committing it.
+- `config/overrides.json`: manual fixes. `types` maps a video id to a type, `pairs` forces `[enId, jpId]` together, and `unpair` keeps a video on its own.
+- `config/classify.ts`: the default title rules. Add real titles to `tests/classify.test.ts` when you change them.
+
+The YouTube channel ids were checked against each channel's RSS feed on 12 Dec 2026. The subreddit names and flairs are **not verified**: Reddit refuses anonymous requests. After the first run with Reddit credentials, Settings → warnings lists the flairs each subreddit actually uses, so you can fix the allowlists.

@@ -1,0 +1,69 @@
+name: Update feed and deploy
+
+on:
+  schedule:
+    # Off the top of the hour: GitHub delays or drops runs at :00 when it's busy.
+    - cron: "7,37 * * * *"
+  workflow_dispatch: # "Sync now" in Settings
+  push:
+    branches: [main] # saving games.json from Settings syncs right away
+
+# One run at a time, never cancelled midway: each run builds on the feed the previous one deployed.
+concurrency:
+  group: feed
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write # keepalive below
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      # Loads the live feed.json first and merges into it. If the live feed can't be read
+      # (anything but a 404), this step fails and nothing is deployed, so history is never lost.
+      - name: Fetch feed
+        run: npm run fetch
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_GITHUB_REPO: ${{ github.repository }}
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      # GitHub turns off scheduled workflows after 60 days without repo activity, and this repo
+      # has no data commits. Re-enabling the workflow through the API counts as activity.
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

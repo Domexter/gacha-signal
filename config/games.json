@@ -1,0 +1,98 @@
+{
+  "games": [
+    {
+      "id": "HSR", "name": "Honkai: Star Rail", "studio": "HoYoverse", "color": "#9B8CFF", "status": "playing",
+      "channels": [
+        { "lang": "en", "channelId": "UC2PeMPA8PAOp-bynLoCeMLA", "handle": "@HonkaiStarRail" },
+        { "lang": "jp", "channelId": "UCrzCIt5o0X88G9bCdrdbv6g", "handle": "@Houkaistarrail_jp" }
+      ],
+      "subreddits": [{ "name": "HonkaiStarRail", "flairs": ["Official", "News"] }]
+    },
+    {
+      "id": "GI", "name": "Genshin Impact", "studio": "HoYoverse", "color": "#4FB6D8", "status": "playing",
+      "channels": [
+        { "lang": "en", "channelId": "UCiS882YPwZt1NfaM0gR0D9Q", "handle": "@GenshinImpact" },
+        { "lang": "jp", "channelId": "UCAVR6Q0YgYa8xwz8rdg9Mrg", "handle": "@Genshin_JP" }
+      ],
+      "subreddits": [{ "name": "Genshin_Impact", "flairs": ["Official", "News"] }],
+      "classify": { "character_demo": ["^【原神】エピソード"] }
+    },
+    {
+      "id": "ZZZ", "name": "Zenless Zone Zero", "studio": "HoYoverse", "color": "#C8F03C", "status": "playing",
+      "channels": [
+        { "lang": "en", "channelId": "UC2SpC8rL9LaeQriE4YNdyzA", "handle": "@ZZZ_Official" },
+        { "lang": "jp", "channelId": "UCt09C9DPSuOGpHoitbcyCIQ", "handle": "@ZZZ_JP" }
+      ],
+      "subreddits": [{ "name": "ZZZ_Official", "flairs": ["Official", "News"] }],
+      "classify": { "character_demo": ["エキシビション「"] }
+    },
+    {
+      "id": "WW", "name": "Wuthering Waves", "studio": "Kuro Games", "color": "#A9C1D9", "status": "playing",
+      "channels": [
+        { "lang": "en", "channelId": "UC0Bi5KMcECRVYis5Gb_ZYZQ", "handle": "@WutheringWaves" },
+        { "lang": "jp", "channelId": "UCGc93NguHRwzv1Rw9MyIcxQ", "handle": "@wutheringwaves3352" }
+      ],
+      "subreddits": [{ "name": "WutheringWaves", "flairs": ["Official", "News"] }]
+    },
+    {
+      "id": "NTE", "name": "Neverness to Everness", "studio": "Hotta Studio", "color": "#F06FAE", "status": "playing",
+      "channels": [
+        { "lang": "en", "channelId": "UCIc-uir_VVR8D2RlUyP29Aw", "handle": "@NTE_Official" },
+        { "lang": "jp", "channelId": "UClKUii0-uZwx6QOFIEJ1foA", "handle": "@NevernesstoEvernessJP" }
+      ],
+      "subreddits": []
+    },
+    {
+      "id": "AK", "name": "Arknights", "studio": "Hypergryph · Yostar", "color": "#4A9BE8", "status": "playing",
+      "channels": [
+        { "lang": "en", "channelId": "UCR0J2NYGuC8epsa1O4DMmXQ", "handle": "@ArknightsOfficialYostar" },
+        { "lang": "jp", "channelId": "UCvoQlzEzqa6vQA8hq9GNNug", "handle": "@ArknightsStaff_JP" }
+      ],
+      "subreddits": [{ "name": "arknights", "flairs": ["Official", "News"] }]
+    },
+    {
+      "id": "AKE", "name": "Arknights: Endfield", "studio": "Gryphline", "color": "#F2D230", "status": "playing",
+      "channels": [
+        { "lang": "en", "channelId": "UCowPaVRBzg8CE6K4CB6LJfw", "handle": "@arknightsendfieldEN" },
+        { "lang": "jp", "channelId": "UCGVCAOZvDH7_fmuRVxkusFQ", "handle": "@arknightsendfieldJP" }
+      ],
+      "subreddits": []
+    },
+    {
+      "id": "GF2", "name": "Girls' Frontline 2: Exilium", "studio": "Sunborn", "color": "#E86A55", "status": "playing",
+      "channels": [
+        { "lang": "en", "channelId": "UCmDodc4RZZHh8yRJP2aAuIQ", "handle": "@GFL2EXILIUM" },
+        { "lang": "jp", "channelId": "UCf74_sWA1-lV9pZyQaMMxmw", "handle": "@EXILIUMJP" }
+      ],
+      "subreddits": [],
+      "classify": { "character_demo": ["'s PV \\|", "【人形PV】"] }
+    },
+    {
+      "id": "PP", "name": "Petit Planet", "studio": "HoYoverse", "color": "#7BD389", "status": "trying",
+      "channels": [
+        { "lang": "en", "channelId": "UC5Qv07LfJfNHQGDfSjalw2Q", "handle": "@PetitPlanetGame" },
+        { "lang": "jp", "channelId": "UCsmdTIghmSa00bGpfoZEyxw", "handle": "@PetitPlanet_JP" }
+      ],
+      "subreddits": []
+    },
+    {
+      "id": "SP", "name": "Silver Palace", "color": "#C9CFDB", "status": "upcoming",
+      "channels": [
+        { "lang": "en", "channelId": "UC53zdVfeiX0CSqm-pwol-3A", "handle": "@SilverPalace-Official" },
+        { "lang": "jp", "channelId": "UCPExL9t6aDyF7rT4NEtiPZw", "handle": "@SilverPalace_JA" }
+      ],
+      "subreddits": []
+    },
+    {
+      "id": "ANA", "name": "Ananta", "studio": "NetEase", "color": "#FF9A4D", "status": "upcoming",
+      "channels": [
+        { "lang": "en", "channelId": "UCseZPfAfZtmZwQfqwcklMXA", "handle": "@Ananta_Game" },
+        { "lang": "jp", "channelId": "UCKhpzSQtTl57DBAIRd-5bTQ", "handle": "@Ananta_JPN" }
+      ],
+      "subreddits": []
+    }
+  ],
+  "links": [
+    { "label": "Banner calendar (Irminsul)", "url": "https://irminsul.gg/calendar" }
+  ]
+}

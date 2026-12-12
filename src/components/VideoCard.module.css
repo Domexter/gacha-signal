@@ -1,0 +1,218 @@
+/* ---------- grid card (desktop) ---------- */
+.card {
+  background: var(--panel);
+  clip-path: polygon(0 0, calc(100% - var(--cut-md)) 0, 100% var(--cut-md), 100% 100%, 0 100%);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.new {
+  position: absolute;
+  top: 10px;
+  left: 30px;
+}
+.dur {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  background: rgba(16, 16, 16, 0.85);
+  padding: 2px 6px;
+}
+.live {
+  color: var(--status-live);
+  letter-spacing: 0.12em;
+}
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 16, 16, 0.75);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: background 0.15s;
+}
+.play::before {
+  /* the diamond outline (a border would be cut off by clip-path) */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 0.7 L47.3 24 L24 47.3 L0.7 24 Z' fill='none' stroke='rgba(237,237,237,0.5)' stroke-width='1.2'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.card:hover .play {
+  background: rgba(16, 16, 16, 0.9);
+}
+.body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ago {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.title {
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.35;
+  min-height: 40px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+.title:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.channel {
+  font-size: 12px;
+  color: var(--muted);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.yt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  flex: none;
+}
+
+/* ---------- row card (phone) ---------- */
+.row {
+  display: flex;
+  gap: 12px;
+  padding: 8px;
+  background: var(--panel);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.rowThumbBtn {
+  flex: none;
+  align-self: flex-start;
+}
+.rowThumb {
+  width: 120px;
+  aspect-ratio: 16 / 9;
+}
+.rowThumb .dur {
+  bottom: 4px;
+  right: 4px;
+  font-size: 11px;
+  padding: 1px 4px;
+}
+.rowNew {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 10px;
+  padding: 1px 5px;
+}
+.rowBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rowBody .meta :global(.tag-game),
+.rowBody .meta :global(.tag-type) {
+  font-size: 10px;
+}
+.rowBody .ago {
+  font-size: 11px;
+}
+.rowTitle {
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rowLang {
+  margin-top: 2px;
+}
+
+/* ---------- mini (player sidebar) ---------- */
+.mini {
+  display: flex;
+  gap: 12px;
+  padding: 8px;
+  background: var(--rail);
+  text-align: left;
+  width: 100%;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.mini:hover {
+  background: var(--panel-2);
+}
+.miniThumb {
+  flex: none;
+  width: 136px;
+}
+.miniThumb .dur {
+  bottom: 4px;
+  right: 4px;
+  font-size: 11px;
+  padding: 1px 4px;
+}
+.miniBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.miniMeta {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.miniTitle {
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

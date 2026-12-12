@@ -1,0 +1,88 @@
+.posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--text);
+}
+.post:hover {
+  border-color: var(--line-strong);
+  color: #fff;
+}
+.postMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.muted {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ago {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.postTitle {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.flair {
+  align-self: flex-start;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.railLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 6px 0;
+  min-height: 32px;
+}
+.table {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+}
+.table li + li {
+  border-top: 1px solid var(--line);
+}
+.table a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  text-decoration: none;
+  color: var(--text);
+}
+.table a:hover {
+  background: var(--panel);
+}
+.tlabel {
+  flex: 1;
+}
+.table svg {
+  color: var(--muted);
+}

@@ -1,0 +1,27 @@
+/* Terminal, calm version. See docs/tech-plan.md §7.5 */
+:root {
+  --bg: #101010;
+  --bg-deep: #0b0b0b;
+  --rail: #161616;
+  --panel: #1a1a1a;
+  --panel-2: #232323; /* tags, chips */
+  --thumb: #151515;
+  --selected: #2a2a2a; /* selected tab */
+  --rail-on: #272727; /* selected rail item */
+  --toggle-on: #3a3a3a;
+  --line: #2a2a2a;
+  --line-strong: #3a3a3a;
+  --text: #ededed;
+  --text-2: #bdbdbd;
+  --muted: #9a9a9a;
+  --dim: #6a6a6a; /* section numbers, outlines */
+  --cta: #ffe45c; /* ONE primary action per view */
+  --cta-ink: #101010;
+  --status-live: #ff6b6b;
+  --cut-lg: 28px;
+  --cut-md: 16px;
+  --cut-sm: 8px;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --phone: 760px;
+}

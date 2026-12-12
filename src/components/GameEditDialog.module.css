@@ -1,0 +1,104 @@
+.dialog {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--text);
+}
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 22px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+}
+.field input,
+.field select {
+  min-height: 40px;
+  padding: 0 10px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  font-size: 14px;
+  width: 100%;
+}
+.colorRow {
+  display: flex;
+  gap: 8px;
+}
+.colorRow input[type="color"] {
+  width: 48px;
+  flex: none;
+  padding: 2px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--text);
+}
+.help {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.errors {
+  margin: 0;
+  padding: 10px 14px 10px 28px;
+  border: 1px solid var(--status-live);
+  color: var(--status-live);
+  font-size: 13px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.spacer {
+  flex: 1;
+}
+.delete {
+  color: var(--status-live);
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,247 @@
+.loading {
+  color: var(--muted);
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.04em;
+}
+.defLang {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.bodyRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: flex-start;
+}
+.videos {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aside {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  color: var(--muted);
+  min-height: 32px;
+}
+
+/* ---------- game page ---------- */
+.gameHeader {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--rail);
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--game) 13%, transparent) 0 2px, transparent 2px 16px);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 32px 32px 28px;
+}
+.giantCode {
+  position: absolute;
+  right: 24px;
+  top: -18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 180px;
+  line-height: 1;
+  color: var(--game);
+  opacity: 0.12;
+  pointer-events: none;
+}
+.topBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--game);
+}
+.gameInfo {
+  position: relative;
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.gameMeta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.gameName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  background: var(--panel-2);
+  text-decoration: none;
+  font-size: 13px;
+}
+.nextBox {
+  position: relative;
+  flex: 0 1 340px;
+  background: rgba(16, 16, 16, 0.9);
+  border: 1px solid var(--line-strong);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.nextHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nextTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+}
+.nextRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nextClock {
+  font-weight: 700;
+  font-size: 26px;
+  margin-right: auto;
+}
+.asideCol {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.asideSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.asideSection :global(.section-head) h2 {
+  font-size: 15px;
+}
+.editLink {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .gameHeader {
+    padding: 24px 18px 18px;
+  }
+  .gameName {
+    font-size: 30px;
+  }
+  .giantCode {
+    font-size: 110px;
+    top: -6px;
+  }
+}
+
+/* ---------- phone tab pages ---------- */
+.phoneTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  padding-top: 6px;
+}
+.gameList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gameRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 12px;
+  background: var(--panel);
+  text-decoration: none;
+  color: var(--text);
+}
+.gameRowName {
+  flex: 1;
+}

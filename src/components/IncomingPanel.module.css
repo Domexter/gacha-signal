@@ -1,0 +1,133 @@
+.hero {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-wrap: wrap;
+}
+.visual {
+  flex: 1 1 340px;
+  position: relative;
+  min-height: 220px;
+}
+.thumb {
+  position: absolute !important;
+  inset: 0;
+  aspect-ratio: auto !important;
+}
+.thumb img {
+  opacity: 0.55;
+}
+.cornerTL,
+.cornerBR {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+}
+.cornerTL {
+  top: 14px;
+  left: 14px;
+  border-top: 2px solid #4a4a4a;
+  border-left: 2px solid #4a4a4a;
+}
+.cornerBR {
+  bottom: 14px;
+  right: 14px;
+  border-bottom: 2px solid #4a4a4a;
+  border-right: 2px solid #4a4a4a;
+}
+.status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.info {
+  flex: 2 1 380px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+  min-width: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.countRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.count {
+  display: flex;
+  gap: 18px;
+}
+.unit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.big {
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+}
+.when {
+  font-size: 13px;
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ---------- compact (phone) ---------- */
+.compact {
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.compact .when {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 0;
+}
+.ctitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+}
+.clock {
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
+.liveText {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--status-live);
+  letter-spacing: 0.1em;
+}
+.spacer {
+  flex: 1;
+}
+.thumb > span:first-child {
+  opacity: 0.9;
+}
