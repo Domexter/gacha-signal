@@ -31,6 +31,13 @@ export function CodesPage() {
   const { active, expired } = useCodes();
   const redeemed = useRedeemed();
   const hideRedeemed = hideRedeemedStore.use();
+  // "Not redeemed" hides what was redeemed when you opened the page (or switched the filter on).
+  // Codes you copy now stay put until you leave, so nothing vanishes under your finger.
+  const [hiddenSet, setHiddenSet] = useState(() => new Set(redeemed));
+  const showOnlyOpen = () => {
+    setHiddenSet(new Set(redeemed));
+    hideRedeemedStore.set(true);
+  };
   const isNew = useIsNewCode();
   const now = useNow(60_000);
   const phone = useIsPhone();
@@ -66,7 +73,7 @@ export function CodesPage() {
           <button type="button" aria-pressed={!hideRedeemed} onClick={() => hideRedeemedStore.set(false)}>
             ALL
           </button>
-          <button type="button" aria-pressed={hideRedeemed} onClick={() => hideRedeemedStore.set(true)}>
+          <button type="button" aria-pressed={hideRedeemed} onClick={showOnlyOpen}>
             NOT REDEEMED
           </button>
         </div>
@@ -90,8 +97,8 @@ export function CodesPage() {
           key={g.id}
           n={String(i + 1).padStart(2, "0")}
           game={g}
-          active={active.filter((c) => c.game === g.id && !(hideRedeemed && redeemed.has(codeKey(c))))}
-          hiddenCount={hideRedeemed ? active.filter((c) => c.game === g.id && redeemed.has(codeKey(c))).length : 0}
+          active={active.filter((c) => c.game === g.id && !(hideRedeemed && hiddenSet.has(codeKey(c))))}
+          hiddenCount={hideRedeemed ? active.filter((c) => c.game === g.id && hiddenSet.has(codeKey(c))).length : 0}
           expired={expired.filter((c) => c.game === g.id)}
           redeemed={redeemed}
           isNew={isNew}
@@ -108,7 +115,7 @@ export function CodesPage() {
         <a href="https://gachafeed.moe" target="_blank" rel="noopener noreferrer">
           Gachafeed
         </a>{" "}
-        (from official posts; not tested). Add your own in <code>config/codes.json</code>. “Redeemed” is remembered on this device only.
+        (from official posts; not tested). Add your own in <code>config/codes.json</code>. Copying a code ticks it off as done (untick it if you didn’t redeem it); ticks are remembered on this device only.
       </p>
     </>
   );
@@ -133,13 +140,8 @@ function GameCodes({
   isNew: (c: RedeemCode) => boolean;
   now: number;
 }) {
-  // Not redeemed first, then newest; codes with no known date last.
-  const sorted = [...active].sort(
-    (a, b) =>
-      Number(redeemed.has(codeKey(a))) - Number(redeemed.has(codeKey(b))) ||
-      (b.added ?? "").localeCompare(a.added ?? "") ||
-      a.code.localeCompare(b.code),
-  );
+  // Fixed order (newest first, undated last): ticking a code never moves it, so you can work down the list.
+  const sorted = [...active].sort((a, b) => (b.added ?? "").localeCompare(a.added ?? "") || a.code.localeCompare(b.code));
   const url = game.codes?.redeemUrl;
   return (
     <section className={s.group} style={gameVar(game.color)} aria-labelledby={`codes-${game.id}`}>
@@ -210,8 +212,10 @@ function CodeCard({ c, game, done, isNew, now }: { c: RedeemCode; game: Game; do
   const [copied, setCopied] = useState(false);
   const end = ending(c, now);
   const url = redeemUrl(game, c);
+  // Copying a code means you're redeeming it: tick it off too (untick with Done if you didn't).
   const copy = async () => {
     if (await copyText(c.code)) {
+      setRedeemed(c, true);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     }
@@ -238,7 +242,7 @@ function CodeCard({ c, game, done, isNew, now }: { c: RedeemCode; game: Game; do
           {copied ? "Copied" : "Copy"}
         </button>
         {url ? (
-          <a className="btn-outline btn-sm" href={url} target="_blank" rel="noopener noreferrer" onClick={() => void copyText(c.code)}>
+          <a className="btn-outline btn-sm" href={url} target="_blank" rel="noopener noreferrer" onClick={() => void copy()}>
             Redeem <IconExternal size={12} />
           </a>
         ) : null}
