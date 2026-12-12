@@ -47,6 +47,40 @@ describe("findPairs", () => {
     expect(findPairs([en, jp])).toHaveLength(1);
   });
 
+  it("allows 2 % duration slack on longer videos (NTE Ver.1.6 PV: 348 s vs 344 s)", () => {
+    const en = s("en", v("e", { durationSec: 348 }), "NTE");
+    const jp = s("jp", v("j", { durationSec: 344 }), "NTE");
+    expect(findPairs([en, jp])).toHaveLength(1);
+    // Short clips keep the strict 3 s rule.
+    expect(findPairs([s("en", v("e2", { durationSec: 10 })), s("jp", v("j2", { durationSec: 14 }))])).toEqual([]);
+  });
+
+  it("pairs finished streams by start time although the recordings differ in length", () => {
+    const stream = (id: string, dur: number, start: string) =>
+      v(id, { durationSec: dur, scheduledStart: start, actualStart: start, publishedAt: start });
+    // Real cases: NTE 1.6 (3193 s vs 3488 s, 1 min apart), HSR 4.8 (2403 vs 2510), WW 4.0 (6266 vs 6311).
+    const cases: [number, string, number, string][] = [
+      [3193, "2026-12-09T11:19:11Z", 3488, "2026-12-09T11:20:18Z"],
+      [2403, "2026-12-11T11:25:11Z", 2510, "2026-12-11T11:25:13Z"],
+      [6266, "2026-12-11T10:50:34Z", 6311, "2026-12-11T10:50:41Z"],
+    ];
+    for (const [de, se, dj, sj] of cases) {
+      const en = s("en", stream("e", de, se), "NTE", "special_program");
+      const jp = s("jp", stream("j", dj, sj), "NTE", "special_program");
+      expect(findPairs([en, jp])).toEqual([[en, jp]]);
+    }
+    // Starts over 30 min apart, or lengths over 15 % apart: not the same show.
+    const en = s("en", stream("e", 3000, at(-3)), "NTE", "special_program");
+    expect(findPairs([en, s("jp", stream("j", 3100, at(-2)), "NTE", "special_program")])).toEqual([]);
+    expect(findPairs([en, s("jp", stream("j", 4000, at(-3)), "NTE", "special_program")])).toEqual([]);
+  });
+
+  it("does not pair a stream with a regular upload of a different length", () => {
+    const jp = s("jp", v("j", { durationSec: 7650, scheduledStart: at(-3), actualStart: at(-3) }), "SP", "special_program");
+    const en = s("en", v("e", { durationSec: 90 }), "SP", "other");
+    expect(findPairs([en, jp])).toEqual([]);
+  });
+
   it("never pairs without durations or schedules", () => {
     expect(findPairs([s("en", v("e")), s("jp", v("j"))])).toEqual([]);
   });

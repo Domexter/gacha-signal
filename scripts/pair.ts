@@ -5,9 +5,14 @@ export type Single = { game: string; lang: Lang; type: VideoType; v: Variant };
 
 export const PAIR_DEFAULTS = {
   windowMs: 6 * 3600_000, // published within ±6 h
-  durTolSec: 3, // durations within ±3 s
-  schedTolMs: 30 * 60_000, // or: both scheduled streams start within ±30 min
+  durTolSec: 3, // durations within ±3 s…
+  durTolRatio: 0.02, // …or ±2 % for longer videos (language cuts differ: NTE "Ver.1.6 PV" is 348 s vs 344 s)
+  schedTolMs: 30 * 60_000, // or: both streams start within ±30 min
+  streamDurRatio: 0.15, // finished streams: EN/JP recordings may differ by up to 15 %
 };
+
+/** Rank stream-start matches after every duration match. */
+const STREAM_RANK = 1000;
 
 const t = (iso?: string) => (iso ? Date.parse(iso) : NaN);
 
@@ -28,16 +33,19 @@ function candidate(en: Single, jp: Single, o: typeof PAIR_DEFAULTS): Candidate |
   const dj = usableDuration(jp.v);
   if (de !== undefined && dj !== undefined) {
     const d = Math.abs(de - dj);
-    return d <= o.durTolSec ? { en, jp, primary: d, timeDiff } : null;
+    if (d <= Math.max(o.durTolSec, o.durTolRatio * Math.max(de, dj))) return { en, jp, primary: d, timeDiff };
   }
-  const se = t(en.v.scheduledStart);
-  const sj = t(jp.v.scheduledStart);
+  // Streams (upcoming, live or finished): match on start time. Finished EN/JP recordings start
+  // within minutes of each other but run different lengths, so durations only need to be close.
+  const se = t(en.v.actualStart ?? en.v.scheduledStart);
+  const sj = t(jp.v.actualStart ?? jp.v.scheduledStart);
   if (!Number.isNaN(se) && !Number.isNaN(sj)) {
     const d = Math.abs(se - sj);
-    // Scale to "seconds of duration" so it sorts with the duration case.
-    return d <= o.schedTolMs ? { en, jp, primary: d / 60_000, timeDiff } : null;
+    if (d > o.schedTolMs) return null;
+    if (de !== undefined && dj !== undefined && Math.abs(de - dj) > o.streamDurRatio * Math.max(de, dj)) return null;
+    return { en, jp, primary: STREAM_RANK + d / 60_000, timeDiff };
   }
-  return null; // no duration and no schedule (e.g. no API key): never guess
+  return null; // no close duration and no stream start (e.g. no API key): never guess
 }
 
 /**
