@@ -26,11 +26,37 @@ describe("findPairs", () => {
     expect(findPairs([en, jp])).toEqual([[en, jp]]);
   });
 
-  it("does not pair across games, outside ±6 h, or with a duration gap over 3 s", () => {
+  it("does not pair across games, outside ±12 h, or with a duration gap over 3 s when not posted together", () => {
     const en = s("en", v("e", { durationSec: 185 }));
     expect(findPairs([en, s("jp", v("j", { durationSec: 185 }), "GI")])).toEqual([]);
-    expect(findPairs([en, s("jp", v("j", { durationSec: 185, publishedAt: at(-9) }))])).toEqual([]);
-    expect(findPairs([en, s("jp", v("j", { durationSec: 190 }))])).toEqual([]);
+    expect(findPairs([en, s("jp", v("j", { durationSec: 185, publishedAt: at(-15) }))])).toEqual([]);
+    expect(findPairs([en, s("jp", v("j", { durationSec: 190, publishedAt: at(-1) }))])).toEqual([]);
+  });
+
+  it("pairs GF2-style uploads 8 h apart with identical lengths", () => {
+    const en = s("en", v("e", { durationSec: 128, publishedAt: "2026-12-03T01:00:00Z" }), "GF2", "character_demo");
+    const jp = s("jp", v("j", { durationSec: 128, publishedAt: "2026-12-03T09:00:00Z" }), "GF2", "character_demo");
+    expect(findPairs([en, jp])).toHaveLength(1);
+  });
+
+  it("allows 10 % length slack for regular videos posted within 5 minutes (ZZZ 418/408, AK 118/125, AKE 426/435)", () => {
+    for (const [de, dj] of [[418, 408], [118, 125], [426, 435]]) {
+      const en = s("en", v("e", { durationSec: de }), "ZZZ", "other");
+      const jp = s("jp", v("j", { durationSec: dj, publishedAt: at(-2.02) }), "ZZZ", "other");
+      expect(findPairs([en, jp])).toHaveLength(1);
+    }
+    // Not for Shorts, clips under a minute, gaps over 10 %, or uploads more than 5 min apart.
+    expect(findPairs([s("en", v("e", { durationSec: 418, isShort: true })), s("jp", v("j", { durationSec: 408 }))])).toEqual([]);
+    expect(findPairs([s("en", v("e", { durationSec: 40 })), s("jp", v("j", { durationSec: 44 }))])).toEqual([]);
+    expect(findPairs([s("en", v("e", { durationSec: 100 })), s("jp", v("j", { durationSec: 115 }))])).toEqual([]);
+    expect(findPairs([s("en", v("e", { durationSec: 418 })), s("jp", v("j", { durationSec: 408, publishedAt: at(-2.5) }))])).toEqual([]);
+  });
+
+  it("prefers an exact-length partner over a same-minute near match", () => {
+    const en = s("en", v("e", { durationSec: 200 }));
+    const near = s("jp", v("near", { durationSec: 190 }));
+    const exact = s("jp", v("exact", { durationSec: 200, publishedAt: at(-6) }));
+    expect(findPairs([en, near, exact])).toEqual([[en, exact]]);
   });
 
   it("pairs a specific type with 'other' but not two different specific types", () => {

@@ -4,14 +4,18 @@ import type { Lang, Variant, VideoType } from "../shared/schema.ts";
 export type Single = { game: string; lang: Lang; type: VideoType; v: Variant };
 
 export const PAIR_DEFAULTS = {
-  windowMs: 6 * 3600_000, // published within ±6 h
+  windowMs: 12 * 3600_000, // published within ±12 h (GF2 posts EN at 01:00 and JP at 09:00 UTC)
+  sameTimeMs: 5 * 60_000, // regular videos posted within 5 min of each other…
+  sameTimeDurRatio: 0.1, // …may differ in length by up to 10 % (ZZZ 418 s vs 408 s, AK 118 s vs 125 s)
+  sameTimeMinSec: 60, // but only videos of a minute or more, never Shorts
   durTolSec: 3, // durations within ±3 s…
   durTolRatio: 0.02, // …or ±2 % for longer videos (language cuts differ: NTE "Ver.1.6 PV" is 348 s vs 344 s)
   schedTolMs: 30 * 60_000, // or: both streams start within ±30 min
   streamDurRatio: 0.15, // finished streams: EN/JP recordings may differ by up to 15 %
 };
 
-/** Rank stream-start matches after every duration match. */
+/** Rank looser matches after every close-duration match. */
+const SAME_TIME_RANK = 500;
 const STREAM_RANK = 1000;
 
 const t = (iso?: string) => (iso ? Date.parse(iso) : NaN);
@@ -34,6 +38,10 @@ function candidate(en: Single, jp: Single, o: typeof PAIR_DEFAULTS): Candidate |
   if (de !== undefined && dj !== undefined) {
     const d = Math.abs(de - dj);
     if (d <= Math.max(o.durTolSec, o.durTolRatio * Math.max(de, dj))) return { en, jp, primary: d, timeDiff };
+    // Language cuts released together often differ by several seconds.
+    const regular = !en.v.isShort && !jp.v.isShort && Math.min(de, dj) >= o.sameTimeMinSec;
+    if (regular && timeDiff <= o.sameTimeMs && d <= o.sameTimeDurRatio * Math.max(de, dj))
+      return { en, jp, primary: SAME_TIME_RANK + d, timeDiff };
   }
   // Streams (upcoming, live or finished): match on start time. Finished EN/JP recordings start
   // within minutes of each other but run different lengths, so durations only need to be close.
