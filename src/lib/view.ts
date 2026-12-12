@@ -51,12 +51,15 @@ export function isShortItem(item: VideoItem): boolean {
   return Object.values(item.variants).every((v) => v!.isShort || (v!.isShort === undefined && v!.live === "none" && !!v!.durationSec && v!.durationSec < 70));
 }
 
-/** Videos the user wants to see: visible games, never Shorts (the job drops them; this catches old data). */
+/**
+ * Videos the user wants to see: visible games, never Shorts (the job drops them; this catches old
+ * data), and never Japanese-only uploads. Those stay in the feed so they pair when the EN one arrives.
+ */
 export function useVisibleVideos(): { videos: VideoItem[]; games: Map<string, Game> } {
   const { feed } = useFeed();
   const games = useGameMap();
   const videos = useMemo(
-    () => (feed?.videos ?? []).filter((v) => games.has(v.game) && !games.get(v.game)!.hidden && !isShortItem(v)),
+    () => (feed?.videos ?? []).filter((v) => games.has(v.game) && !games.get(v.game)!.hidden && !isShortItem(v) && !!v.variants.en),
     [feed, games],
   );
   return { videos, games };
