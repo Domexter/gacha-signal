@@ -121,11 +121,13 @@ async function main() {
   const freshIds = new Set(fresh.map((f) => f.variant.videoId));
   const newIds = [...freshIds].filter((id) => !known.has(id));
   const activeIds = [...known.values()].filter((v) => v.live !== "none").map((v) => v.videoId);
+  // Known videos never enriched (seen before the API key existed, or a failed API call): backfill them.
+  const bareIds = [...known.values()].filter((v) => v.live === "none" && v.durationSec === undefined).map((v) => v.videoId);
 
-  // 2. Enrich new + still-upcoming/live videos.
+  // 2. Enrich new + still-upcoming/live + never-enriched videos.
   const removed = new Set<string>();
   if (apiKey) {
-    const toFetch = [...new Set([...newIds, ...activeIds])];
+    const toFetch = [...new Set([...newIds, ...activeIds, ...bareIds])].slice(0, 1000);
     try {
       const { details, missing } = await fetchDetails(toFetch, apiKey);
       console.log(`videos.list: ${toFetch.length} ids, ${Math.ceil(toFetch.length / 50)} units, ${missing.size} gone`);
