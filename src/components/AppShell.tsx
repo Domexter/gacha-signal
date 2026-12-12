@@ -6,7 +6,8 @@ import { linksFor, useConfig } from "../lib/games.ts";
 import { ago, useNow } from "../lib/time.ts";
 import { gameVar, useIsPhone } from "../lib/ui.ts";
 import { useIsNew, useVisibleVideos } from "../lib/view.ts";
-import { IconChat, IconDiamond, IconFeed, IconGear, IconLink, Logo } from "./icons.tsx";
+import { useOpenCodeCount } from "../lib/codes.ts";
+import { IconChat, IconDiamond, IconFeed, IconGear, IconLink, IconTicket, Logo } from "./icons.tsx";
 import { RailLinks } from "./lists.tsx";
 import s from "./AppShell.module.css";
 
@@ -48,6 +49,7 @@ function GameRail() {
   const now = useNow(30_000);
   const { counts, total } = useNewCounts();
   const gameMatch = useMatch("/game/:id");
+  const openCodes = useOpenCodeCount();
   const onFeed = useMatch("/") !== null;
   const games = config.games.filter((g) => !g.hidden);
 
@@ -88,6 +90,20 @@ function GameRail() {
         ))}
       </div>
 
+      <div className={s.group}>
+        <span className={`label ${s.groupLabel}`}>// Codes</span>
+        <NavLink to="/codes" className={s.item}>
+          <IconTicket />
+          <span className={s.itemName}>Redeem codes</span>
+          {openCodes ? (
+            <span className={s.totalBadge}>
+              {openCodes}
+              <span className="sr-only"> to redeem</span>
+            </span>
+          ) : null}
+        </NavLink>
+      </div>
+
       <div className={s.links}>
         <span className={`label ${s.groupLabel}`}>// Links</span>
         <RailLinks links={linksFor(config.links).filter((l) => !l.game)} />
@@ -117,10 +133,14 @@ function PhoneHeader() {
 
 function BottomNav() {
   const { pathname } = useLocation();
+  const { feed } = useFeed();
+  // Reddit only gets a tab while it's switched on (subreddits configured and fetched).
+  const reddit = feed?.sources.some((x) => x.kind === "reddit") ?? false;
   const tabs = [
     { to: "/", label: "Feed", icon: <IconFeed />, on: pathname === "/" },
     { to: "/games", label: "Games", icon: <IconDiamond size={20} />, on: pathname.startsWith("/game") },
-    { to: "/reddit", label: "Reddit", icon: <IconChat size={20} />, on: pathname === "/reddit" },
+    { to: "/codes", label: "Codes", icon: <IconTicket size={20} />, on: pathname === "/codes" },
+    ...(reddit ? [{ to: "/reddit", label: "Reddit", icon: <IconChat size={20} />, on: pathname === "/reddit" }] : []),
     { to: "/links", label: "Links", icon: <IconLink />, on: pathname === "/links" },
   ];
   return (

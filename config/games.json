@@ -6,7 +6,8 @@
         { "lang": "en", "channelId": "UC2PeMPA8PAOp-bynLoCeMLA", "handle": "@HonkaiStarRail" },
         { "lang": "jp", "channelId": "UCrzCIt5o0X88G9bCdrdbv6g", "handle": "@Houkaistarrail_jp" }
       ],
-      "subreddits": []
+      "subreddits": [],
+      "codes": {"hoyo": "hkrpg", "gachafeed": "hsr", "redeemUrl": "https://hsr.hoyoverse.com/gift?code={code}", "steps": ["Or in game: open the phone menu (Esc), tap ··· and choose Redemption Code."]}
     },
     {
       "id": "GI", "name": "Genshin Impact", "studio": "HoYoverse", "color": "#4FB6D8", "status": "playing",
@@ -15,6 +16,7 @@
         { "lang": "jp", "channelId": "UCAVR6Q0YgYa8xwz8rdg9Mrg", "handle": "@Genshin_JP" }
       ],
       "subreddits": [],
+      "codes": {"hoyo": "genshin", "gachafeed": "genshin", "redeemUrl": "https://genshin.hoyoverse.com/en/gift?code={code}", "steps": ["Or in game: Paimon menu → Settings → Account → Redeem Now."], "notes": ["Needs Adventure Rank 10."]},
       "classify": { "character_demo": ["^【原神】エピソード"] }
     },
     {
@@ -24,6 +26,7 @@
         { "lang": "jp", "channelId": "UCt09C9DPSuOGpHoitbcyCIQ", "handle": "@ZZZ_JP" }
       ],
       "subreddits": [],
+      "codes": {"hoyo": "nap", "gachafeed": "zzz", "redeemUrl": "https://zenless.hoyoverse.com/redemption?code={code}", "steps": ["Or in game: open the menu (Esc) → More → Redemption Code."], "notes": ["Codes with the same prefix (e.g. ZZZ34…) can only be redeemed once per account."]},
       "classify": { "character_demo": ["エキシビション「"] }
     },
     {
@@ -32,7 +35,8 @@
         { "lang": "en", "channelId": "UC0Bi5KMcECRVYis5Gb_ZYZQ", "handle": "@WutheringWaves" },
         { "lang": "jp", "channelId": "UCGc93NguHRwzv1Rw9MyIcxQ", "handle": "@wutheringwaves3352" }
       ],
-      "subreddits": []
+      "subreddits": [],
+      "codes": {"gachafeed": "wuwa", "steps": ["Open the Terminal (Esc) → Settings → Other Settings → Redemption Code."], "notes": ["Redeem in game only. Needs Union Level 2.", "Livestream codes usually expire within 1–2 days."]}
     },
     {
       "id": "NTE", "name": "Neverness to Everness", "studio": "Hotta Studio", "color": "#F06FAE", "status": "playing",
@@ -40,7 +44,8 @@
         { "lang": "en", "channelId": "UCIc-uir_VVR8D2RlUyP29Aw", "handle": "@NTE_Official" },
         { "lang": "jp", "channelId": "UClKUii0-uZwx6QOFIEJ1foA", "handle": "@NevernesstoEvernessJP" }
       ],
-      "subreddits": []
+      "subreddits": [],
+      "codes": {"gachafeed": "nte", "notes": ["Codes are case-sensitive: use Copy."]}
     },
     {
       "id": "AK", "name": "Arknights", "studio": "Hypergryph · Yostar", "color": "#4A9BE8", "status": "playing",
@@ -48,7 +53,8 @@
         { "lang": "en", "channelId": "UCR0J2NYGuC8epsa1O4DMmXQ", "handle": "@ArknightsOfficialYostar" },
         { "lang": "jp", "channelId": "UCvoQlzEzqa6vQA8hq9GNNug", "handle": "@ArknightsStaff_JP" }
       ],
-      "subreddits": []
+      "subreddits": [],
+      "codes": {"gachafeed": "arknights"}
     },
     {
       "id": "AKE", "name": "Arknights: Endfield", "studio": "Gryphline", "color": "#F2D230", "status": "playing",
@@ -56,7 +62,8 @@
         { "lang": "en", "channelId": "UCowPaVRBzg8CE6K4CB6LJfw", "handle": "@arknightsendfieldEN" },
         { "lang": "jp", "channelId": "UCGVCAOZvDH7_fmuRVxkusFQ", "handle": "@arknightsendfieldJP" }
       ],
-      "subreddits": []
+      "subreddits": [],
+      "codes": {"gachafeed": "endfield"}
     },
     {
       "id": "GF2", "name": "Girls' Frontline 2: Exilium", "studio": "Sunborn", "color": "#E86A55", "status": "playing",
@@ -65,6 +72,7 @@
         { "lang": "jp", "channelId": "UCf74_sWA1-lV9pZyQaMMxmw", "handle": "@EXILIUMJP" }
       ],
       "subreddits": [],
+      "codes": {"gachafeed": "gfl2", "steps": ["Settings (cog) → Redeem Code. Rewards arrive in the mailbox."]},
       "classify": { "character_demo": ["'s PV \\|", "【人形PV】"] }
     },
     {
@@ -73,7 +81,8 @@
         { "lang": "en", "channelId": "UC5Qv07LfJfNHQGDfSjalw2Q", "handle": "@PetitPlanetGame" },
         { "lang": "jp", "channelId": "UCsmdTIghmSa00bGpfoZEyxw", "handle": "@PetitPlanet_JP" }
       ],
-      "subreddits": []
+      "subreddits": [],
+      "codes": {"hoyo": "hyg", "gachafeed": "petitplanet", "steps": ["Settings → Account → Redemption Code."]}
     },
     {
       "id": "SP", "name": "Silver Palace", "color": "#C9CFDB", "status": "upcoming",
@@ -81,7 +90,8 @@
         { "lang": "en", "channelId": "UC53zdVfeiX0CSqm-pwol-3A", "handle": "@SilverPalace-Official" },
         { "lang": "jp", "channelId": "UCPExL9t6aDyF7rT4NEtiPZw", "handle": "@SilverPalace_JA" }
       ],
-      "subreddits": []
+      "subreddits": [],
+      "codes": {"gachafeed": "silverpalace"}
     },
     {
       "id": "ANA", "name": "Ananta", "studio": "NetEase", "color": "#FF9A4D", "status": "upcoming",

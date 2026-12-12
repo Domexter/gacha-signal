@@ -97,11 +97,11 @@ export function RemindButton({ item, game, lang, small }: { item: VideoItem; gam
   );
 }
 
-export function SectionHead({ n, title, children, as: H = "h2" }: { n?: string; title: string; children?: ReactNode; as?: "h2" | "h3" }) {
+export function SectionHead({ n, title, children, as: H = "h2", id }: { n?: string; title: string; children?: ReactNode; as?: "h2" | "h3"; id?: string }) {
   return (
     <div className="section-head">
       {n ? <span className="n">{n}</span> : null}
-      <H>{title}</H>
+      <H id={id}>{title}</H>
       <span className="rule" />
       {children}
     </div>

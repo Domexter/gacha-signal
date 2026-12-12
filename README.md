@@ -33,5 +33,16 @@ A GitHub Actions job (every ~30 min) reads each channel's YouTube RSS feed, enri
 - `config/games.json`: games, channels (UC id and/or @handle), subreddits with flair allowlists, per-game title rules, and links (`game` absent = all games). Settings edits this file by committing it.
 - `config/overrides.json`: manual fixes. `types` maps a video id to a type, `pairs` forces `[enId, jpId]` together, and `unpair` keeps a video on its own.
 - `config/classify.ts`: the default title rules. Add real titles to `tests/classify.test.ts` when you change them.
+- `config/codes.json`: redeem codes added by hand, e.g. `{ "codes": [{ "game": "WW", "code": "WUTHERINGGIFT", "rewards": "Astrite ×50", "expires": "2027-01-31" }] }` (`rewards` and `expires` are optional). Delete an entry to remove it.
+
+## Redeem codes
+
+Each run also collects codes for the Codes page. A game's `codes` block in `games.json` says where they come from and how to redeem them:
+
+- `hoyo`: a [hoyo-codes](https://github.com/seriaati/hoyo-codes) game key (`genshin`, `hkrpg`, `nap`, `hyg`). It tests every code by redeeming it on an Asia-server account, so these are marked "Tested". A tested code that hoyo-codes stops listing is moved to Expired.
+- `gachafeed`: the game's slug in [Gachafeed](https://gachafeed.moe)'s RSS feed (`codes.xml`), such as `wuwa` or `gfl2`. These come from official posts and are not tested. The feed only holds about a week of codes, so long-running codes from before the first run need adding to `config/codes.json`.
+- `redeemUrl` (official web redemption page, `{code}` is filled in), `steps` and `notes`: shown under "How to redeem".
+
+Codes expire after their end date (valid through that whole day). Untested codes without an end date are assumed expired after 30 days. Expired codes stay listed for 30 days. If a source fails, nothing expires because of it, and Settings shows a warning.
 
 The YouTube channel ids were checked against each channel's RSS feed on 12 Dec 2026. Reddit is off; if you turn it on, the first run lists in Settings → warnings the flairs each subreddit actually uses, so you can fix the allowlists.

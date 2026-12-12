@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation, type Location } from "react-router";
 import { AppShell } from "./components/AppShell.tsx";
+import { CodesPage } from "./pages/CodesPage.tsx";
 import { FeedPage } from "./pages/FeedPage.tsx";
 import { GamePage } from "./pages/GamePage.tsx";
 import { GamesPage, LinksPage, RedditPage } from "./pages/PhonePages.tsx";
@@ -29,6 +30,7 @@ export function App() {
           <Route path="/games" element={<GamesPage />} />
           <Route path="/reddit" element={<RedditPage />} />
           <Route path="/links" element={<LinksPage />} />
+          <Route path="/codes" element={<CodesPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/watch/:id" element={<FeedPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

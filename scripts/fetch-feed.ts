@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  CodesConfig,
   emptyFeed,
   Feed,
   GamesConfig,
@@ -16,6 +17,7 @@ import {
   type SourceStatus,
 } from "../shared/schema.ts";
 import { classify } from "./classify.ts";
+import { fetchGachafeed, fetchHoyoCodes, mergeCodes, type FoundCode } from "./codes.ts";
 import { buildItems, mergePosts, type FreshVideo, type Overrides } from "./merge.ts";
 import { fetchSubreddit, getToken } from "./reddit.ts";
 import { fetchDetails, fetchRss, isShort, NotFoundError, resolveHandle } from "./youtube.ts";
@@ -224,14 +226,49 @@ async function main() {
   }
   posts = posts.filter((p) => gameById.has(p.game));
 
-  // 7. Write.
-  const feed: Feed = Feed.parse({ version: 1, generatedAt: now.toISOString(), videos, posts, errors, sources,
+  // 7. Redeem codes.
+  const codes = await collectCodes(games, prev);
+
+  // 8. Write.
+  const feed: Feed = Feed.parse({ version: 1, generatedAt: now.toISOString(), videos, posts, errors, sources, codes,
     // Only ids still in a channel's RSS feed need remembering; older ones never come back.
     shorts: [...shortIds].filter((id) => rssIds.has(id)) });
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(feed));
   const pairs = videos.filter((v) => v.variants.en && v.variants.jp).length;
-  console.log(`Wrote ${OUT}: ${videos.length} videos (${pairs} EN/JP pairs), ${posts.length} posts, ${errors.length} warnings.`);
+  const active = codes.filter((c) => c.status === "active").length;
+  console.log(`Wrote ${OUT}: ${videos.length} videos (${pairs} EN/JP pairs), ${posts.length} posts, ${active} active codes, ${errors.length} warnings.`);
+}
+
+async function collectCodes(games: Game[], prev: Feed) {
+  const manual = CodesConfig.parse(await loadJson("config/codes.json", { codes: [] })).codes;
+  const hoyo = new Map<string, FoundCode[]>();
+  await Promise.all(
+    games
+      .filter((g) => g.codes?.hoyo)
+      .map(async (g) => {
+        try {
+          hoyo.set(g.id, await fetchHoyoCodes(g.codes!.hoyo!));
+        } catch (e) {
+          warn(`codes ${g.id} (hoyo-codes)`, (e as Error).message);
+        }
+      }),
+  );
+  let gachafeed: Map<string, FoundCode[]> | undefined;
+  const slugs = new Map(games.filter((g) => g.codes?.gachafeed).map((g) => [g.codes!.gachafeed!, g.id]));
+  if (slugs.size) {
+    try {
+      const bySlug = await fetchGachafeed();
+      gachafeed = new Map();
+      for (const [slug, found] of bySlug) {
+        const id = slugs.get(slug);
+        if (id) gachafeed.set(id, found);
+      }
+    } catch (e) {
+      warn("codes (Gachafeed)", (e as Error).message);
+    }
+  }
+  return mergeCodes({ prev: prev.codes, games, hoyo, gachafeed, manual, now });
 }
 
 main().catch((e) => {

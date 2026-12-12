@@ -37,6 +37,22 @@ export const Subreddit = z.object({
 });
 export type Subreddit = z.infer<typeof Subreddit>;
 
+/** Where a game's redeem codes come from and how to redeem them. */
+export const HOYO_CODE_GAMES = ["genshin", "hkrpg", "nap", "hyg"] as const;
+export const GameCodes = z.object({
+  /** hoyo-codes.seria.moe game key: codes tested by redeeming them on an account. */
+  hoyo: z.enum(HOYO_CODE_GAMES).optional(),
+  /** Gachafeed game slug (the prefix of its RSS guids, e.g. "wuwa"). */
+  gachafeed: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  /** Official web redemption page; {code} is replaced by the code. */
+  redeemUrl: z.string().includes("{code}").optional(),
+  /** How to redeem in the game, one step per entry. */
+  steps: z.array(z.string()).optional(),
+  /** Notes such as "codes are case-sensitive". */
+  notes: z.array(z.string()).optional(),
+});
+export type GameCodes = z.infer<typeof GameCodes>;
+
 export const Game = z.object({
   id: z.string().regex(/^[A-Z0-9]{1,6}$/, "1–6 capital letters or digits"),
   name: z.string().min(1),
@@ -48,6 +64,7 @@ export const Game = z.object({
   /** Per-game title rules (regex source strings, case-insensitive), checked before the defaults. */
   classify: z.partialRecord(VideoType, z.array(z.string())).optional(),
   hidden: z.boolean().optional(),
+  codes: GameCodes.optional(),
 });
 export type Game = z.infer<typeof Game>;
 
@@ -140,6 +157,39 @@ export const SourceStatus = z.object({
 });
 export type SourceStatus = z.infer<typeof SourceStatus>;
 
+/* ---------- redeem codes ---------- */
+
+export const CODE_SOURCES = ["hoyo-codes", "gachafeed", "manual"] as const;
+export const CodeSource = z.enum(CODE_SOURCES);
+export type CodeSource = z.infer<typeof CodeSource>;
+
+export const RedeemCode = z.object({
+  game: z.string(),
+  code: z.string().min(1),
+  rewards: z.string().optional(),
+  sources: z.array(CodeSource).min(1),
+  /** Tested by hoyo-codes: redeemed successfully on a (Asia-server) account. */
+  tested: z.boolean(),
+  /** When the code first showed up (absent for codes already listed on the very first run). */
+  added: z.string().optional(),
+  /** Last valid day (YYYY-MM-DD), when a source gives one. */
+  expires: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  status: z.enum(["active", "expired"]),
+  expiredAt: z.string().optional(),
+});
+export type RedeemCode = z.infer<typeof RedeemCode>;
+
+/** config/codes.json: codes added by hand. */
+export const ManualCode = z.object({
+  game: z.string(),
+  code: z.string().min(1),
+  rewards: z.string().optional(),
+  expires: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+});
+export type ManualCode = z.infer<typeof ManualCode>;
+export const CodesConfig = z.object({ codes: z.array(ManualCode) });
+export type CodesConfig = z.infer<typeof CodesConfig>;
+
 export const Feed = z.object({
   version: z.literal(1),
   generatedAt: z.string(),
@@ -147,6 +197,7 @@ export const Feed = z.object({
   posts: z.array(RedditPost),
   errors: z.array(FeedError),
   sources: z.array(SourceStatus),
+  codes: z.array(RedeemCode).optional(),
   /** Video ids known to be Shorts: skipped, and remembered so they are not checked again. */
   shorts: z.array(z.string()).optional(),
 });

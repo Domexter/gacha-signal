@@ -36,3 +36,6 @@ export const IconPlay = ({ size = 16 }: P) => (
     <path d="M7 4l13 8-13 8z" fill="#EDEDED" />
   </svg>
 );
+export const IconTicket = ({ size = 16 }: P) =>
+  svg(size, <><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" /><path d="M14 7v10" strokeDasharray="2 2" /></>);
+export const IconCopy = ({ size = 14 }: P) => svg(size, <><rect x="8" y="8" width="12" height="12" /><path d="M16 8V4H4v12h4" /></>);

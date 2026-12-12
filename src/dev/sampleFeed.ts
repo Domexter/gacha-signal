@@ -3,6 +3,7 @@
 import type { Feed, Lang, Variant, VideoItem, VideoType } from "../../shared/schema.ts";
 
 export function sampleFeed(): Feed {
+  const day = (d: number) => new Date(Date.now() + d * 86400_000).toISOString().slice(0, 10);
   const now = Date.now();
   const at = (h: number) => new Date(now + h * 3600_000).toISOString();
   let n = 0;
@@ -79,5 +80,13 @@ export function sampleFeed(): Feed {
       { source: "SP EN (@SilverPalace-Official)", message: "no uploads in 30 days", at: at(-0.1) },
     ],
     sources: [{ game: "ANA", kind: "youtube", lang: "jp", ref: "@Ananta_JPN", status: "not_found" }],
+    codes: [
+      { game: "WW", code: "SAMPLECODE1", rewards: "Astrite ×100, Premium Tuner ×20", sources: ["gachafeed"], tested: false, added: at(-5), expires: day(1), status: "active" },
+      { game: "WW", code: "SAMPLEGIFT", rewards: "Astrite ×50, Shell Credit ×10000", sources: ["manual"], tested: false, status: "active" },
+      { game: "HSR", code: "SAMPLE48HSR", rewards: "Stellar Jade ×60", sources: ["hoyo-codes", "gachafeed"], tested: true, added: at(-30), expires: day(6), status: "active" },
+      { game: "GI", code: "SAMPLEGENSHIN", rewards: "Primogem ×60, Mora ×10000", sources: ["hoyo-codes"], tested: true, status: "active" },
+      { game: "NTE", code: "SampleCase", sources: ["gachafeed"], tested: false, added: at(-60), expires: day(0), status: "active" },
+      { game: "WW", code: "OLDSAMPLE", rewards: "Astrite ×100", sources: ["gachafeed"], tested: false, expires: day(-5), status: "expired", expiredAt: at(-100) },
+    ],
   };
 }

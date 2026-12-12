@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router";
 import { RemindButton, SectionHead, TypeTabs } from "../components/bits.tsx";
-import { IconBack, IconChat, IconYoutube } from "../components/icons.tsx";
+import { IconBack, IconChat, IconTicket, IconYoutube } from "../components/icons.tsx";
+import { useOpenCodeCount } from "../lib/codes.ts";
 import { LinkTable, RedditList } from "../components/lists.tsx";
 import { VideoCard } from "../components/VideoCard.tsx";
 import { useFeed } from "../lib/feed.tsx";
@@ -22,6 +23,7 @@ export function GamePage() {
   const isNew = useIsNew();
   const now = useNow(60_000);
   const phone = useIsPhone();
+  const openCodes = useOpenCodeCount(id);
 
   const index = config.games.findIndex((g) => g.id === id);
   const game = config.games[index];
@@ -74,6 +76,11 @@ export function GamePage() {
               <a className={s.chip} href={channelUrl(jp)} target="_blank" rel="noopener noreferrer">
                 <IconYoutube /> JP channel
               </a>
+            ) : null}
+            {game.codes ? (
+              <Link className={s.chip} to={`/codes?game=${game.id}`}>
+                <IconTicket size={14} /> Codes{openCodes ? ` · ${openCodes}` : ""}
+              </Link>
             ) : null}
             {game.subreddits.map((r) => (
               <a key={r.name} className={s.chip} href={`https://www.reddit.com/r/${r.name}/`} target="_blank" rel="noopener noreferrer">
