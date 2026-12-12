@@ -118,6 +118,11 @@ async function main() {
 
   // RSS gives "published" for new uploads; don't let it overwrite enriched fields of known videos.
   const known = new Map(prev.videos.flatMap((i) => Object.values(i.variants).map((v) => [v!.videoId, v!] as const)));
+  // Shorts are not wanted at all: remember their ids (so they're never fetched again) and drop them.
+  const shortIds = new Set([...(prev.shorts ?? []), ...[...known.values()].filter((v) => v.isShort).map((v) => v.videoId)]);
+  for (const id of shortIds) known.delete(id);
+  const rssIds = new Set(fresh.map((f) => f.variant.videoId));
+  for (let i = fresh.length - 1; i >= 0; i--) if (shortIds.has(fresh[i].variant.videoId)) fresh.splice(i, 1);
   const freshIds = new Set(fresh.map((f) => f.variant.videoId));
   const newIds = [...freshIds].filter((id) => !known.has(id));
   const activeIds = [...known.values()].filter((v) => v.live !== "none").map((v) => v.videoId);
@@ -125,7 +130,7 @@ async function main() {
   const bareIds = [...known.values()].filter((v) => v.live === "none" && v.durationSec === undefined).map((v) => v.videoId);
 
   // 2. Enrich new + still-upcoming/live + never-enriched videos.
-  const removed = new Set<string>();
+  const removed = new Set<string>(shortIds);
   if (apiKey) {
     const toFetch = [...new Set([...newIds, ...activeIds, ...bareIds])].slice(0, 1000);
     try {
@@ -157,6 +162,13 @@ async function main() {
     const s = await isShort(f.variant.videoId);
     if (s !== undefined) f.variant.isShort = s;
   });
+  for (let i = fresh.length - 1; i >= 0; i--) {
+    if (fresh[i].variant.isShort) {
+      shortIds.add(fresh[i].variant.videoId);
+      fresh.splice(i, 1);
+    }
+  }
+  console.log(`shorts skipped: ${[...shortIds].filter((id) => rssIds.has(id)).length}`);
 
   // Known videos: only pass on what changed (RSS title/description can be fresher; keep the rest).
   for (const f of fresh) {
@@ -213,7 +225,9 @@ async function main() {
   posts = posts.filter((p) => gameById.has(p.game));
 
   // 7. Write.
-  const feed: Feed = Feed.parse({ version: 1, generatedAt: now.toISOString(), videos, posts, errors, sources });
+  const feed: Feed = Feed.parse({ version: 1, generatedAt: now.toISOString(), videos, posts, errors, sources,
+    // Only ids still in a channel's RSS feed need remembering; older ones never come back.
+    shorts: [...shortIds].filter((id) => rssIds.has(id)) });
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(feed));
   const pairs = videos.filter((v) => v.variants.en && v.variants.jp).length;

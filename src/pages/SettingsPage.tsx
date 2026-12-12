@@ -167,10 +167,6 @@ export function SettingsPage() {
             <div className={s.card}>
               <span className={s.cardTitle}>Feed content</span>
               <label className={s.check}>
-                <input type="checkbox" checked={draftPrefs.showShorts} onChange={(e) => setDraftPrefs({ ...draftPrefs, showShorts: e.target.checked })} />
-                Show Shorts
-              </label>
-              <label className={s.check}>
                 <input type="checkbox" checked={draftPrefs.showReddit} onChange={(e) => setDraftPrefs({ ...draftPrefs, showReddit: e.target.checked })} />
                 Show official Reddit posts
               </label>

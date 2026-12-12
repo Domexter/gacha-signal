@@ -45,10 +45,9 @@ export function createStore<T>(key: string | null, initial: T, validate?: (raw: 
 export type Prefs = {
   defaultLang: Lang;
   playMode: "inline" | "youtube";
-  showShorts: boolean;
   showReddit: boolean;
 };
-export const DEFAULT_PREFS: Prefs = { defaultLang: "en", playMode: "inline", showShorts: false, showReddit: true };
+export const DEFAULT_PREFS: Prefs = { defaultLang: "en", playMode: "inline", showReddit: true };
 export const prefs = createStore<Prefs>("gs.prefs", DEFAULT_PREFS, (raw) => ({ ...DEFAULT_PREFS, ...raw }));
 
 /* ---------- seen ---------- */

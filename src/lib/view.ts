@@ -51,14 +51,13 @@ export function isShortItem(item: VideoItem): boolean {
   return Object.values(item.variants).every((v) => v!.isShort || (v!.isShort === undefined && v!.live === "none" && !!v!.durationSec && v!.durationSec < 70));
 }
 
-/** Videos the user wants to see: visible games, Shorts setting. */
+/** Videos the user wants to see: visible games, never Shorts (the job drops them; this catches old data). */
 export function useVisibleVideos(): { videos: VideoItem[]; games: Map<string, Game> } {
   const { feed } = useFeed();
   const games = useGameMap();
-  const { showShorts } = prefs.use();
   const videos = useMemo(
-    () => (feed?.videos ?? []).filter((v) => games.has(v.game) && !games.get(v.game)!.hidden && (showShorts || !isShortItem(v))),
-    [feed, games, showShorts],
+    () => (feed?.videos ?? []).filter((v) => games.has(v.game) && !games.get(v.game)!.hidden && !isShortItem(v)),
+    [feed, games],
   );
   return { videos, games };
 }

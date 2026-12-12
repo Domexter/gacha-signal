@@ -147,6 +147,8 @@ export const Feed = z.object({
   posts: z.array(RedditPost),
   errors: z.array(FeedError),
   sources: z.array(SourceStatus),
+  /** Video ids known to be Shorts: skipped, and remembered so they are not checked again. */
+  shorts: z.array(z.string()).optional(),
 });
 export type Feed = z.infer<typeof Feed>;
 
