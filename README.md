@@ -24,7 +24,7 @@ A GitHub Actions job (every ~30 min) reads each channel's YouTube RSS feed, enri
 
 1. Push this folder to a **public** GitHub repo (unlimited Actions minutes) and set Settings → Pages → Source to **GitHub Actions**.
 2. Google Cloud: enable **YouTube Data API v3**, create an API key, and add it as the repo secret `YOUTUBE_API_KEY`. Without it there are no durations, no live/upcoming status and no EN/JP pairing.
-3. Reddit: create a "script" app and add `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`. New apps may need approval from Reddit. Until then the job skips Reddit and the posts column stays hidden.
+3. Reddit (off for now): Reddit stopped self-service app creation ("Max clients have been reached"), so no subreddits are configured. To turn it on, get API access approved by Reddit, add `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`, and re-add subreddits in Settings (previous guesses: HonkaiStarRail, Genshin_Impact, ZZZ_Official, WutheringWaves, arknights, each with flairs Official and News).
 4. Create a fine-grained token (this repo only; Contents and Actions: read and write) and paste it into Settings → Sync and connection on each device that should edit games and links.
 5. Run the workflow once by hand (Actions → Update feed and deploy → Run workflow).
 
@@ -34,4 +34,4 @@ A GitHub Actions job (every ~30 min) reads each channel's YouTube RSS feed, enri
 - `config/overrides.json`: manual fixes. `types` maps a video id to a type, `pairs` forces `[enId, jpId]` together, and `unpair` keeps a video on its own.
 - `config/classify.ts`: the default title rules. Add real titles to `tests/classify.test.ts` when you change them.
 
-The YouTube channel ids were checked against each channel's RSS feed on 12 Dec 2026. The subreddit names and flairs are **not verified**: Reddit refuses anonymous requests. After the first run with Reddit credentials, Settings → warnings lists the flairs each subreddit actually uses, so you can fix the allowlists.
+The YouTube channel ids were checked against each channel's RSS feed on 12 Dec 2026. Reddit is off; if you turn it on, the first run lists in Settings → warnings the flairs each subreddit actually uses, so you can fix the allowlists.
