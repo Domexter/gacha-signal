@@ -3,13 +3,13 @@ import { useSearchParams } from "react-router";
 import { VIDEO_TYPES, type VideoType } from "../../shared/schema.ts";
 import { IncomingPanel } from "../components/IncomingPanel.tsx";
 import { RedditList } from "../components/lists.tsx";
-import { LangToggle, SectionHead, TypeTabs } from "../components/bits.tsx";
+import { LangToggle, NewOnlyToggle, SectionHead, TypeTabs } from "../components/bits.tsx";
 import { VideoCard } from "../components/VideoCard.tsx";
 import { useFeed } from "../lib/feed.tsx";
 import { markAllSeen, prefs } from "../lib/store.ts";
 import { useNow } from "../lib/time.ts";
 import { useIsPhone } from "../lib/ui.ts";
-import { nextScheduled, useIsNew, useVisibleVideos } from "../lib/view.ts";
+import { nextScheduled, useIsNew, useNewOnly, useVisibleVideos } from "../lib/view.ts";
 import s from "./pages.module.css";
 
 export function useTypeParam(): [VideoType | "all", (t: VideoType | "all") => void] {
@@ -36,17 +36,19 @@ export function FeedPage() {
   const gameFilter = params.get("game") ?? "";
   const p = prefs.use();
   const isNew = useIsNew();
+  const newOnly = useNewOnly();
   const now = useNow(60_000);
   const phone = useIsPhone();
 
   const scoped = useMemo(() => (gameFilter ? videos.filter((v) => v.game === gameFilter) : videos), [videos, gameFilter]);
   const next = nextScheduled(scoped, now);
   // The pinned stream sits in the Incoming panel; don't show it twice.
-  const shown = useMemo(
+  const typed = useMemo(
     () => scoped.filter((v) => v.id !== next?.id && (type === "all" || v.type === type)),
     [scoped, type, next?.id],
   );
-  const newCount = shown.filter(isNew).length;
+  const shown = useMemo(() => typed.filter(newOnly.keep), [typed, newOnly.keep]);
+  const newCount = typed.filter(isNew).length;
   const posts = (feed?.posts ?? []).filter((x) => games.has(x.game) && !games.get(x.game)!.hidden && (!gameFilter || x.game === gameFilter));
   const scopeGame = games.get(gameFilter);
   const visibleGames = [...games.values()].filter((g) => !g.hidden).length;
@@ -82,9 +84,10 @@ export function FeedPage() {
                 Mark all seen
               </button>
             ) : null}
+            <NewOnlyToggle on={newOnly.on} onChange={newOnly.set} />
           </SectionHead>
           {shown.length === 0 ? (
-            <div className="empty">No transmissions for this filter.</div>
+            <div className="empty">{newOnly.on && typed.length ? "All caught up: nothing new here." : "No transmissions for this filter."}</div>
           ) : (
             <div className={phone ? s.list : s.grid}>
               {shown.map((v) => (

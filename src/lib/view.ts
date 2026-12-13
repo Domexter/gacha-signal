@@ -1,5 +1,5 @@
 // Helpers that turn feed items into what the UI shows.
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { Game, Lang, Variant, VideoItem, VideoType } from "../../shared/schema.ts";
 import { useFeed } from "./feed.tsx";
 import { useGameMap } from "./games.ts";
@@ -72,6 +72,28 @@ export function useIsNew(): (item: VideoItem) => boolean {
     const lv = Date.parse(lastVisit);
     return (item: VideoItem) => Date.parse(item.publishedAt) > lv && !allIds(item).some((id) => set.has(id));
   }, [lastVisit, seen]);
+}
+
+/**
+ * The ALL / NEW switch. With NEW on, the list is judged against a snapshot of the seen state taken
+ * when the page opened (or the switch was turned on), so a video you just watched stays put until you
+ * leave; videos that arrive later still show. "Mark all seen" empties the list straight away.
+ */
+export function useNewOnly(): { on: boolean; set: (on: boolean) => void; keep: (item: VideoItem) => boolean } {
+  const { newOnly } = prefs.use();
+  const live = seenStore.use();
+  const [snap, setSnap] = useState(live);
+  if (snap.lastVisit !== live.lastVisit) setSnap(live);
+  const keep = useMemo(() => {
+    const set = new Set(snap.seen);
+    const lv = Date.parse(snap.lastVisit);
+    return (item: VideoItem) => !newOnly || (Date.parse(item.publishedAt) > lv && !allIds(item).some((id) => set.has(id)));
+  }, [snap, newOnly]);
+  const set = (on: boolean) => {
+    if (on) setSnap(seenStore.get());
+    prefs.set((x) => ({ ...x, newOnly: on }));
+  };
+  return { on: newOnly, set, keep };
 }
 
 export function useIsSeen(): (item: VideoItem) => boolean {

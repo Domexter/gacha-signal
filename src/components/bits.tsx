@@ -97,6 +97,20 @@ export function RemindButton({ item, game, lang, small }: { item: VideoItem; gam
   );
 }
 
+/** ALL / NEW switch for video lists. */
+export function NewOnlyToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <div className="seg seg-sm" role="group" aria-label="Show videos">
+      <button type="button" aria-pressed={!on} onClick={() => onChange(false)}>
+        ALL
+      </button>
+      <button type="button" aria-pressed={on} onClick={() => onChange(true)} title="Only videos you haven't seen yet">
+        NEW
+      </button>
+    </div>
+  );
+}
+
 export function SectionHead({ n, title, children, as: H = "h2", id }: { n?: string; title: string; children?: ReactNode; as?: "h2" | "h3"; id?: string }) {
   return (
     <div className="section-head">

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router";
-import { RemindButton, SectionHead, TypeTabs } from "../components/bits.tsx";
+import { NewOnlyToggle, RemindButton, SectionHead, TypeTabs } from "../components/bits.tsx";
 import { IconBack, IconChat, IconTicket, IconYoutube } from "../components/icons.tsx";
 import { useOpenCodeCount } from "../lib/codes.ts";
 import { LinkTable, RedditList } from "../components/lists.tsx";
@@ -9,7 +9,7 @@ import { useFeed } from "../lib/feed.tsx";
 import { channelUrl, linksFor, STATUS_LABEL, useConfig } from "../lib/games.ts";
 import { countdownClock, useNow } from "../lib/time.ts";
 import { gameVar, useIsPhone } from "../lib/ui.ts";
-import { nextScheduled, pickVariant, useCardLang, useIsNew, useVisibleVideos } from "../lib/view.ts";
+import { nextScheduled, pickVariant, useCardLang, useIsNew, useNewOnly, useVisibleVideos } from "../lib/view.ts";
 import type { Game, VideoItem } from "../../shared/schema.ts";
 import { useTypeParam } from "./FeedPage.tsx";
 import s from "./pages.module.css";
@@ -21,6 +21,7 @@ export function GamePage() {
   const { videos, games } = useVisibleVideos();
   const [type, setType] = useTypeParam();
   const isNew = useIsNew();
+  const newOnly = useNewOnly();
   const now = useNow(60_000);
   const phone = useIsPhone();
   const openCodes = useOpenCodeCount(id);
@@ -39,7 +40,9 @@ export function GamePage() {
     );
   }
 
-  const shown = type === "all" ? mine : mine.filter((v) => v.type === type);
+  const typed = type === "all" ? mine : mine.filter((v) => v.type === type);
+  const shown = typed.filter(newOnly.keep);
+  const newCount = typed.filter(isNew).length;
   const next = nextScheduled(mine, now);
   const posts = (feed?.posts ?? []).filter((p) => p.game === id);
   const en = game.channels.find((c) => c.lang === "en");
@@ -96,8 +99,11 @@ export function GamePage() {
 
       <div className={s.bodyRow}>
         <section aria-label="Videos" className={s.videos}>
+          <SectionHead title={newCount ? `New · ${newCount}` : "Videos"} as="h2">
+            <NewOnlyToggle on={newOnly.on} onChange={newOnly.set} />
+          </SectionHead>
           {shown.length === 0 ? (
-            <div className="empty">No videos for this filter in the last 30 days.</div>
+            <div className="empty">{newOnly.on && typed.length ? "All caught up: nothing new here." : "No videos for this filter in the last 30 days."}</div>
           ) : (
             <div className={phone ? s.list : s.grid}>
               {shown.map((v) => (

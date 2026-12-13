@@ -46,8 +46,10 @@ export type Prefs = {
   defaultLang: Lang;
   playMode: "inline" | "youtube";
   showReddit: boolean;
+  /** Feed and game pages list only videos still marked NEW. */
+  newOnly: boolean;
 };
-export const DEFAULT_PREFS: Prefs = { defaultLang: "en", playMode: "inline", showReddit: true };
+export const DEFAULT_PREFS: Prefs = { defaultLang: "en", playMode: "inline", showReddit: true, newOnly: false };
 export const prefs = createStore<Prefs>("gs.prefs", DEFAULT_PREFS, (raw) => ({ ...DEFAULT_PREFS, ...raw }));
 
 /* ---------- seen ---------- */

@@ -85,7 +85,7 @@ export function PlayerPage() {
                 key={v.videoId}
                 src={`https://www.youtube-nocookie.com/embed/${v.videoId}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
                 title={v.title}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write"
                 allowFullScreen
               />
             ) : (
